@@ -13,6 +13,7 @@
 #include <regex>
 #include <algorithm>
 #include <cmath>
+#include <iomanip>
 
 #include "../utils/utils.h"
 
@@ -22,10 +23,10 @@ ExpenditureInputController::ExpenditureInputController() {
 
 namespace {
     // Collects preliminary data: Gross and net totals
-    std::array<std::string, 9> categories() {
-        std::array<std::string, 9> registered_categories =
+    std::array<std::string, 10> categories() {
+        std::array<std::string, 10> registered_categories =
             {
-            "Fruits", "Cereals", "Veggies", "Animal Protein", "Snack","Secondary Item",
+            "Fruits", "Cereals", "Veggies", "Animal Protein", "Snack", "Breakfast","Secondary Item",
             "Travel Cost", "Personal Care", "Charity"
         };
         return registered_categories;
@@ -64,22 +65,16 @@ void ExpenditureInputController::logExpenditure() {
         auto continue_choice = InputManager::promptStringInput("Continue?:");
         if (continue_choice != "y") break;
     }
+    std::ofstream expenditureFileCSV(m_expenditure_csv, std::ios::app);
 
-    // Write into expenditure.csv
-    FILE* fp = fopen("expenditure.csv", "a");
-
-    if (fp == nullptr) {
-        std::cerr << "File " << m_expenditure_csv << " does not exist." << std::endl;
+    if (!expenditureFileCSV) {
+        std::cerr << "Error opening file: " << m_expenditure_csv << "\n";
+        return;
     }
-    // If file is empty, first append the csv header
-    if (Utils::isFileEmpty(fp)) {
-        fprintf(fp, "Log_date,Item_name,Item_category,Item_price\n");
+    for (const auto& [name, category, price] : m_expenditureEntry) {
+        expenditureFileCSV << logDate << "," << name << "," << category << "," << price << std::setprecision(2) << "\n";
     }
-    for (const auto &[name, category, price]: m_expenditureEntry) {
-        fprintf(fp, "%s,%s,%s,%.2f\n", logDate.c_str(), name.c_str(), category.c_str(), price);
-    }
-
-    fclose(fp);
+    expenditureFileCSV.close();
     std::cout << "You are left with: Ksh." << remainingAmt << std::endl;
     std::cout << "Unaccounted expense: Ksh." << grossTotal - netTotal << std::endl;
 }

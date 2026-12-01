@@ -11,4 +11,6 @@ add_executable(ShopChop_cpp main.cpp
         engine_init/menumanager.h
         savings_engine/savingsinput.cpp
         savings_engine/savingsinput.h
-        utils/utils.h)
+        utils/utils.h
+        debt/debtinput.cpp
+        debt/debtinput.h)

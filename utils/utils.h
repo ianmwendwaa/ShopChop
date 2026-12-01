@@ -8,15 +8,15 @@
 #include <iostream>
 #include <algorithm>
 #include <regex>
+#include <fstream>
 #include <wchar.h>
 
 namespace Utils {
-    inline bool isFileEmpty(FILE* fp) {
-        fseek(fp, 0, SEEK_END);
-        long size = ftell(fp);
-
-        return size == 0;
+    inline bool isFileEmpty(const std::string& csvFileName) {
+        std::ifstream csvFile(csvFileName);
+        return csvFile.peek() == std::ifstream::traits_type::eof();
     }
+
     inline std::string convertToLowerCase(std::string word) {
         std::ranges::transform(
             word, word.begin(), [](unsigned char c){ return std::tolower(c);});
@@ -30,22 +30,22 @@ namespace Utils {
         strftime(buffer, sizeof(buffer), "%d-%m-%Y", t);
         return std::string(buffer);
     }
+
     inline bool validateDate(const std::string &data, const std::string& pattern) {
         std::regex regex(pattern);
         return std::regex_match(data, regex);
     }
+
     template<typename T>
-    int ofstreamToCSVFile(const std::string& csvFileName, std::string csvHeader) {
-        FILE* fp = fopen(csvFileName.c_str(), "a");
+    int ofstreamToCSVFile(const std::string& csvFileName) {
+        std::fstream csv(csvFileName);
 
-        if (fp == nullptr) {
-            std::cerr << "Encountered an error opening " << csvFileName << "!\n";
+        if (!csv) {
+            std::cerr << "Error opening csv file: " << csvFileName << "\n";
             return -1;
-        }
+        };
 
-        if (isFileEmpty(fp)) {
-            fprintf(fp, csvHeader.c_str());
-        }
+        // csv <<
         return 0;
     }
 }
