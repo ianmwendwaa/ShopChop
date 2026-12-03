@@ -23,11 +23,11 @@ ExpenditureInputController::ExpenditureInputController() {
 
 namespace {
     // Collects preliminary data: Gross and net totals
-    std::array<std::string, 10> categories() {
-        std::array<std::string, 10> registered_categories =
+    std::array<std::string, 11> categories() {
+        std::array<std::string, 11> registered_categories =
             {
             "Fruits", "Cereals", "Veggies", "Animal Protein", "Snack", "Breakfast","Secondary Item",
-            "Travel Cost", "Personal Care", "Charity"
+            "Travel Cost", "Personal Care", "Charity", "Medicine"
         };
         return registered_categories;
     }

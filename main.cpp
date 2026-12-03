@@ -8,8 +8,6 @@
 #include "debt/debtinput.h"
 
 int main() {
-    // EngineInit::startShopChop();
-    DebtInputController dc;
-    dc.logDebts();
+    EngineInit::startShopChop();
     return 0;
 }
